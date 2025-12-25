@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兒童鍵盤樂園 - 動物字母園</title>
+    <link rel="stylesheet" href="src/assets/styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>🎯 動物字母園 🎯</h1>
+            <p>按鍵盤上的字母，看看會出現什麼可愛動物！</p>
+        </header>
+        
+        <main>
+            <div id="display-area">
+                <div id="animal-display">
+                    <div id="animal-emoji">🌟</div>
+                    <div id="animal-name">準備好了嗎？</div>
+                    <div id="english-name">Ready to Start?</div>
+                    <div id="letter-display">按任意字母鍵開始！</div>
+                </div>
+            </div>
+            
+            <div id="feedback-area">
+                <div id="encouragement">你做得很棒！</div>
+                <div id="score-display">已經玩過 <span id="score">0</span> 個字母了！</div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>🎨 專為4歲小朋友設計的學習遊戲 🎨</p>
+        </footer>
+    </div>
+    
+    <script src="src/components/animalData.js"></script>
+    <script src="src/utils/soundManager.js"></script>
+    <script src="src/services/gameEngine.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>

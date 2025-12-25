@@ -1,0 +1,16 @@
+{
+  "name": "matrix-claude",
+  "version": "1.0.0",
+  "description": "矩陣數字雨 - Matrix Digital Rain 視覺效果展示",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run server.ts",
+    "build": "rm -rf dist && bun build --minify src/index.ts --outdir dist && cp -r public/* dist/",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>整理玩具！</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>快來幫忙整理玩具！</h1>
+
+    <div id="game-container">
+        <!-- 困難模式的玩具箱 -->
+        <div id="hard-toy-boxes" class="toy-box-container">
+            <div class="toy-box" data-category="ball">
+                <img src="images/ball-icon.png" alt="Icon" class="toy-box-icon">
+                <div class="toy-box-front">球類</div>
+            </div>
+            <div class="toy-box" data-category="block">
+                <img src="images/block-icon.png" alt="Icon" class="toy-box-icon">
+                <div class="toy-box-front">積木</div>
+            </div>
+            <div class="toy-box" data-category="car">
+                <img src="images/car-icon.png" alt="Icon" class="toy-box-icon">
+                <div class="toy-box-front">汽車</div>
+            </div>
+        </div>
+
+        <!-- 玩具將由 JavaScript 動態生成 -->
+    </div>
+
+    <div id="success-message" class="hidden">
+        <h2>太棒了！</h2>
+        <p>你把所有玩具都整理好了！</p>
+        <button id="restart-button">再玩一次</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

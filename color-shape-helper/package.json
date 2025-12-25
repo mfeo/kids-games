@@ -1,0 +1,12 @@
+{
+  "name": "color-shape-helper",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun color-shape-game.html"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

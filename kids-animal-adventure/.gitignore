@@ -1,0 +1,46 @@
+# 編譯產物和暫存檔案
+dist/
+build/
+*.min.js
+*.min.css
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 環境設定檔案
+.env
+.env.local
+.env.production
+.env.development
+
+# 依賴套件
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 編輯器設定
+.vscode/
+.idea/
+*.sublime-*
+
+# 日誌檔案
+logs/
+*.log
+
+# 暫存目錄
+tmp/
+temp/
+
+# 覆蓋率報告
+coverage/
+
+# 測試結果
+test-results/
+
+# 瀏覽器快取
+.cache/

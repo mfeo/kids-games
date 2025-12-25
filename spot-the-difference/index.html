@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Difference - 哪裡不一樣？</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>哪裡不一樣？</h1>
+            <div class="score-board">
+                <span id="found-count">0</span> / <span id="total-count">3</span>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="scene" id="scene-left">
+                <!-- Background and objects will be injected here -->
+            </div>
+            <div class="scene" id="scene-right">
+                <!-- Background and objects will be injected here -->
+            </div>
+        </div>
+
+        <div id="message-overlay" class="hidden">
+            <div class="message-box">
+                <h2 id="message-text">好棒喔！</h2>
+                <button id="play-again-btn">再玩一次</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

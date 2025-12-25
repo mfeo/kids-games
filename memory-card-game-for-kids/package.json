@@ -1,0 +1,30 @@
+{
+  "name": "memory-card-game-for-kids",
+  "version": "1.0.0",
+  "description": "一個專為4歲小朋友設計的記憶卡片配對遊戲",
+  "main": "src/index.html",
+  "scripts": {
+    "dev": "bunx live-server src --port=8080 --open",
+    "serve": "bunx serve src -p 8080",
+    "build": "mkdir -p dist && cp -r src/* dist/",
+    "test": "bun test",
+    "lint": "bunx eslint src/**/*.js",
+    "start": "bunx serve src -p 8080",
+    "python-serve": "python3 -m http.server 8080 --directory ."
+  },
+  "keywords": [
+    "kids-game",
+    "memory-game",
+    "educational",
+    "javascript",
+    "html5"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0"
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <title>Matrix Codex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at top, #001a0f 0%, #000 70%);
+        font-family: sans-serif;
+      }
+
+      canvas {
+        width: min(960px, 90vw);
+        height: min(540px, 60vh);
+        border: 1px solid rgba(0, 255, 149, 0.35);
+        box-shadow: 0 0 40px rgba(0, 255, 149, 0.25);
+        background: rgba(0, 0, 0, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="matrix" width="960" height="540"></canvas>
+    <script type="module">
+      import { bootstrapMatrixRain } from './basic.js';
+
+      const canvas = document.getElementById('matrix');
+      if (canvas instanceof HTMLCanvasElement) {
+        bootstrapMatrixRain(canvas);
+        window.addEventListener('resize', () => {
+          const rect = canvas.getBoundingClientRect();
+          canvas.width = rect.width * window.devicePixelRatio;
+          canvas.height = rect.height * window.devicePixelRatio;
+        });
+      } else {
+        console.error('找不到 canvas 元素');
+      }
+    </script>
+  </body>
+</html>

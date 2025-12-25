@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小動物冒險樂園 🐾</title>
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🐾 小動物冒險樂園 🐾</h1>
+            <div class="score">
+                <span>收集到的星星: </span>
+                <span id="score">0</span>
+                <span>⭐</span>
+            </div>
+        </div>
+        
+        <div class="game-area" id="gameArea">
+            <div class="player" id="player">🐻</div>
+        </div>
+        
+        <div class="controls">
+            <p>使用方向鍵移動小熊收集星星！</p>
+            <div class="control-buttons">
+                <div class="control-row">
+                    <button class="control-btn" data-direction="up">⬆️</button>
+                </div>
+                <div class="control-row">
+                    <button class="control-btn" data-direction="left">⬅️</button>
+                    <button class="control-btn" data-direction="down">⬇️</button>
+                    <button class="control-btn" data-direction="right">➡️</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="celebration" id="celebration">
+            <div class="celebration-content">
+                <h2>🎉 太棒了！ 🎉</h2>
+                <p>你收集了一顆星星！</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="src/game.js"></script>
+</body>
+</html>

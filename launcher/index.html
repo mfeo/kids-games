@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兒童遊戲樂園</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>🎮 兒童遊戲樂園</h1>
+    <div class="filter-controls">
+      <select id="category-filter" aria-label="分類篩選">
+        <option value="all">全部分類</option>
+        <option value="casual">休閒遊戲</option>
+        <option value="puzzle">益智遊戲</option>
+        <option value="education">教育遊戲</option>
+        <option value="action">動作遊戲</option>
+        <option value="adventure">冒險遊戲</option>
+      </select>
+      <select id="age-filter" aria-label="年齡篩選">
+        <option value="all">全部年齡</option>
+        <option value="3">3歲以上</option>
+        <option value="4">4歲以上</option>
+        <option value="5">5歲以上</option>
+        <option value="6">6歲以上</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="games-grid" class="games-grid">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>載入遊戲中...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>🎈 專為 3-10 歲兒童設計的遊戲平台</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

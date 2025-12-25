@@ -1,0 +1,9 @@
+{
+  "name": "spot-the-difference",
+  "version": "1.0.0",
+  "description": "找出兩張圖片中的不同之處的遊戲",
+  "scripts": {
+    "dev": "bun --hot server.js"
+  },
+  "type": "module"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "tidy-up-game",
+  "version": "1.0.0",
+  "description": "A simple tidy-up game.",
+  "scripts": {
+    "dev": "bunx serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>彩色形狀小幫手</title>
+    <link rel="stylesheet" href="color-shape-game.css" />
+  </head>
+  <body>
+    <noscript>
+      這個遊戲需要瀏覽器允許 JavaScript，請開啟 JavaScript 後重新整理，謝謝！
+    </noscript>
+    <main class="game">
+      <header class="game__header">
+        <h1>彩色形狀小幫手</h1>
+        <p class="game__subtitle">幫小狐狸找到正確的顏色和形狀！</p>
+        <button id="startButton" class="button button--primary">開始遊戲</button>
+      </header>
+
+      <section class="game__status" aria-live="polite">
+        <p id="instruction" class="instruction"></p>
+        <div class="scoreboard">
+          <span class="scoreboard__label">星星</span>
+          <span id="score" class="scoreboard__value">0</span>
+          <span class="scoreboard__icon" aria-hidden="true">⭐</span>
+        </div>
+      </section>
+
+      <section
+        id="choices"
+        class="choices"
+        role="group"
+        aria-label="形狀選項"
+      ></section>
+
+      <p id="feedback" class="feedback" aria-live="assertive"></p>
+    </main>
+
+    <button
+      id="muteButton"
+      class="mute"
+      type="button"
+      title="切換語音提示"
+      aria-pressed="false"
+    >
+      🔈
+    </button>
+
+    <script src="color-shape-game.js" defer></script>
+  </body>
+</html>

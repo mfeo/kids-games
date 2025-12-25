@@ -1,0 +1,58 @@
+{
+  "name": "kids-keyboard-fun",
+  "version": "1.0.0",
+  "description": "一個專為4歲小朋友設計的互動式鍵盤學習遊戲",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "dev": "bun index.html",
+    "build": "echo '這是一個純前端專案，無需建置步驟'",
+    "test": "echo '測試功能將在未來版本實作'"
+  },
+  "keywords": [
+    "kids",
+    "keyboard",
+    "game",
+    "education",
+    "learning",
+    "alphabet",
+    "animals",
+    "children",
+    "interactive",
+    "4歲",
+    "兒童",
+    "教育遊戲"
+  ],
+  "author": {
+    "name": "Claude Code Assistant",
+    "email": "noreply@anthropic.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/kids-keyboard-fun.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/kids-keyboard-fun/issues"
+  },
+  "homepage": "https://github.com/your-username/kids-keyboard-fun#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "bun": ">=1.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "devDependencies": {},
+  "dependencies": {},
+  "private": false,
+  "files": [
+    "index.html",
+    "src/**/*",
+    "README.md"
+  ]
+}

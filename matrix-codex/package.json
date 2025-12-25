@@ -1,0 +1,10 @@
+{
+  "name": "matrix-codex",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch devServer.ts",
+    "build": "rm -rf dist && bun build --minify examples/basic.ts --outdir dist --format esm --entry-naming=basic.js && cp public/index.html dist/",
+    "test": "bun test"
+  }
+}

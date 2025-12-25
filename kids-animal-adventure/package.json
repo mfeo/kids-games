@@ -1,0 +1,44 @@
+{
+  "name": "kids-animal-adventure",
+  "version": "1.0.0",
+  "description": "一個專為4-5歲小朋友設計的方向鍵操控遊戲 - 小動物冒險樂園",
+  "main": "index.html",
+  "scripts": {
+    "dev": "bun index.html",
+    "start": "python3 -m http.server 3000",
+    "serve": "python3 -m http.server 3000",
+    "preview": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "kids",
+    "game",
+    "educational",
+    "children",
+    "preschool",
+    "4-5-years-old",
+    "arrows-keys",
+    "animals",
+    "stars",
+    "collection"
+  ],
+  "author": "Claude Code Assistant",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/kids-animal-adventure.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/kids-animal-adventure/issues"
+  },
+  "homepage": "https://github.com/username/kids-animal-adventure#readme",
+  "devDependencies": {},
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小朋友記憶遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🎮 記憶卡片遊戲 🎮</h1>
+            <div class="game-info">
+                <div class="score">分數: <span id="score">0</span></div>
+                <div class="moves">移動次數: <span id="moves">0</span></div>
+                <button id="restart-btn" class="btn">🔄 重新開始</button>
+            </div>
+        </header>
+        
+        <main class="game-board">
+            <div id="game-grid" class="game-grid">
+                <!-- 卡片將由 JavaScript 動態生成 -->
+            </div>
+        </main>
+        
+        <div id="game-complete" class="game-complete hidden">
+            <div class="complete-message">
+                <h2>🎉 太棒了！你完成了！🎉</h2>
+                <p>你用了 <span id="final-moves">0</span> 步完成遊戲！</p>
+                <button id="play-again-btn" class="btn btn-primary">🎲 再玩一次</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

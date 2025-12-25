@@ -1,0 +1,23 @@
+{
+  "name": "games-launcher",
+  "version": "1.0.0",
+  "description": "兒童遊戲啟動器 - 統一瀏覽和啟動所有遊戲",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run server.ts",
+    "start": "bun run server.ts",
+    "build:games": "bun run scripts/build-all.ts",
+    "build:games:parallel": "bun run scripts/build-all.ts --parallel"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "keywords": [
+    "games",
+    "kids",
+    "launcher",
+    "children"
+  ],
+  "license": "MIT"
+}

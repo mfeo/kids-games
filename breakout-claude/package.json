@@ -1,0 +1,33 @@
+{
+  "name": "breakout-claude",
+  "version": "0.1.0",
+  "description": "A classic Breakout game implementation in TypeScript with Canvas API",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "bun build src/index.ts --outdir dist --target browser --watch & bun run server",
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target browser && cp -r public/* dist/",
+    "server": "bun run --allow-read --allow-net ./server.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "format": "prettier --write 'src/**/*.ts'",
+    "format:check": "prettier --check 'src/**/*.ts'",
+    "lint": "eslint src --ext .ts"
+  },
+  "keywords": [
+    "game",
+    "breakout",
+    "canvas",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.0",
+    "vitest": "^1.0.0"
+  }
+}

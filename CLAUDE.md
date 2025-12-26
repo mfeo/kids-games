@@ -68,7 +68,7 @@ bun run typecheck  # TypeScript 型別檢查
 
 ## 兒童遊戲設計原則
 
-設計新遊戲時請遵循 `game_ideas_for_kids.md` 中的原則：
+設計新遊戲時請遵循 `docs/game-design-guide.md` 中的原則：
 - 操作簡單（點擊和簡單拖放）
 - 即時視覺與聲音回饋
 - 正向鼓勵，避免負面懲罰

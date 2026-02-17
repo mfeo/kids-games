@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🍎 接水果大挑戰 🍎</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <div class="score-board">
+                <span>🍎 分數: <span id="score">0</span></span>
+            </div>
+            <div class="lives-board">
+                <span id="lives">❤️❤️❤️❤️❤️</span>
+            </div>
+        </header>
+
+        <canvas id="game-canvas"></canvas>
+
+        <!-- 開始選單 -->
+        <div id="start-menu" class="overlay">
+            <div class="menu-card">
+                <h1>🍎 接水果大挑戰</h1>
+                <div class="instructions">
+                    <p>左右移動籃子，接住掉下來的水果！</p>
+                    <p>漏接 5 個水果遊戲就結束囉！</p>
+                    <p>🍎 +10分 | 🍌 +15分 | 🍇 +20分</p>
+                </div>
+                <button id="start-btn" class="btn btn-start">開始遊戲</button>
+            </div>
+        </div>
+
+        <!-- 遊戲結束選單 -->
+        <div id="game-over-menu" class="overlay hidden">
+            <div class="menu-card">
+                <h1>🎉 遊戲結束 🎉</h1>
+                <div class="instructions">
+                    <p>哇！你好棒！</p>
+                    <p>這次得到了 <span id="final-score">0</span> 分！</p>
+                </div>
+                <button id="restart-btn" class="btn btn-restart">再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -82,6 +82,19 @@
       "enabled": true
     },
     {
+      "id": "fruit-catcher",
+      "name": "接水果大挑戰",
+      "nameEn": "Fruit Catcher",
+      "description": "接住掉落水果的反應遊戲",
+      "path": "fruit-catcher",
+      "type": "static",
+      "entry": "index.html",
+      "category": "action",
+      "ageGroup": "4-6",
+      "thumbnail": "fruit-catcher.png",
+      "enabled": true
+    },
+    {
       "id": "kids-animal-adventure",
       "name": "動物冒險",
       "nameEn": "Kids Animal Adventure",

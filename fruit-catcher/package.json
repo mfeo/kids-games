@@ -1,0 +1,18 @@
+{
+  "name": "fruit-catcher",
+  "version": "1.0.0",
+  "description": "接住掉落水果的反應遊戲",
+  "main": "index.html",
+  "scripts": {
+    "start": "bunx serve . -p 8080"
+  },
+  "keywords": [
+    "kids-game",
+    "fruit-catcher",
+    "educational",
+    "javascript",
+    "html5"
+  ],
+  "author": "Developer",
+  "license": "MIT"
+}

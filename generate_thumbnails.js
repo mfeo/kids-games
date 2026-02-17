@@ -14,7 +14,8 @@ const games = [
     { id: 'breakout-claude', name: 'Breakout', color: '#E74C3C', icon: '🧱', filename: 'breakout-claude.svg' },
     { id: 'breakout-codex', name: 'Breakout CX', color: '#C0392B', icon: '🧱', filename: 'breakout-codex.svg' },
     { id: 'ball', name: 'Ball Physics', color: '#3498DB', icon: '⚽', filename: 'ball.svg' },
-    { id: 'fruit-catcher', name: 'Fruit Catcher', color: '#F39C12', icon: '🍎', filename: 'fruit-catcher.svg' }
+    { id: 'fruit-catcher', name: 'Fruit Catcher', color: '#F39C12', icon: '🍎', filename: 'fruit-catcher.svg' },
+    { id: 'digital-coloring', name: 'Coloring', color: '#8E44AD', icon: '🎨', filename: 'digital-coloring.svg' }
 ];
 
 const outDir = path.join(__dirname, 'launcher', 'thumbnails');

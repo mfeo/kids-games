@@ -1,0 +1,17 @@
+{
+  "name": "digital-coloring",
+  "version": "1.0.0",
+  "description": "激發創意的數位著色遊戲",
+  "main": "index.html",
+  "scripts": {
+    "start": "bunx serve . -p 8080"
+  },
+  "keywords": [
+    "kids-game",
+    "coloring",
+    "art",
+    "svg"
+  ],
+  "author": "Developer",
+  "license": "MIT"
+}

@@ -82,6 +82,19 @@
       "enabled": true
     },
     {
+      "id": "digital-coloring",
+      "name": "數位著色本",
+      "nameEn": "Digital Coloring",
+      "description": "激發創意的數位著色遊戲",
+      "path": "digital-coloring",
+      "type": "static",
+      "entry": "index.html",
+      "category": "art",
+      "ageGroup": "3+",
+      "thumbnail": "digital-coloring.svg",
+      "enabled": true
+    },
+    {
       "id": "fruit-catcher",
       "name": "接水果大挑戰",
       "nameEn": "Fruit Catcher",

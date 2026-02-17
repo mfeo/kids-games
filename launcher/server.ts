@@ -262,13 +262,17 @@ async function main() {
         );
       }
 
-      // 靜態檔案（CSS、JS）
+      // 靜態檔案（CSS、JS、Favicon）
       if (
         pathname === "/style.css" ||
         pathname === "/app.js" ||
+        pathname === "/favicon.svg" ||
+        pathname === "/favicon.ico" ||
         pathname.startsWith("/assets/")
       ) {
-        return handleStaticFile(pathname.slice(1));
+        // 如果請求的是 .ico 但我們只有 .svg，則導向 .svg
+        const fileToServe = (pathname === "/favicon.ico") ? "favicon.svg" : pathname.slice(1);
+        return handleStaticFile(fileToServe);
       }
 
       // 預覽圖

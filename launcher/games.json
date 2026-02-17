@@ -13,7 +13,7 @@
       "entry": "index.html",
       "category": "casual",
       "ageGroup": "4-6",
-      "thumbnail": "balloon-popper.png",
+      "thumbnail": "balloon-popper.svg",
       "enabled": true
     },
     {
@@ -26,7 +26,7 @@
       "entry": "index.html",
       "category": "puzzle",
       "ageGroup": "4-6",
-      "thumbnail": "spot-the-difference.png",
+      "thumbnail": "spot-the-difference.svg",
       "enabled": true
     },
     {
@@ -39,7 +39,7 @@
       "entry": "index.html",
       "category": "education",
       "ageGroup": "4-6",
-      "thumbnail": "kids-keyboard-fun.png",
+      "thumbnail": "kids-keyboard-fun.svg",
       "enabled": true
     },
     {
@@ -52,7 +52,7 @@
       "entry": "color-shape-game.html",
       "category": "education",
       "ageGroup": "3-5",
-      "thumbnail": "color-shape-helper.png",
+      "thumbnail": "color-shape-helper.svg",
       "enabled": true
     },
     {
@@ -65,7 +65,7 @@
       "entry": "index.html",
       "category": "education",
       "ageGroup": "3-5",
-      "thumbnail": "tidy-up-game.png",
+      "thumbnail": "tidy-up-game.svg",
       "enabled": true
     },
     {
@@ -78,7 +78,7 @@
       "entry": "index.html",
       "category": "puzzle",
       "ageGroup": "4+",
-      "thumbnail": "memory-card-game.png",
+      "thumbnail": "memory-card-game.svg",
       "enabled": true
     },
     {
@@ -91,7 +91,7 @@
       "entry": "index.html",
       "category": "action",
       "ageGroup": "4-6",
-      "thumbnail": "fruit-catcher.png",
+      "thumbnail": "fruit-catcher.svg",
       "enabled": true
     },
     {
@@ -104,7 +104,7 @@
       "entry": "index.html",
       "category": "adventure",
       "ageGroup": "4-5",
-      "thumbnail": "kids-animal-adventure.png",
+      "thumbnail": "kids-animal-adventure.svg",
       "enabled": true
     },
     {
@@ -119,7 +119,7 @@
       "distDir": "dist",
       "category": "puzzle",
       "ageGroup": "6+",
-      "thumbnail": "matrix-claude.png",
+      "thumbnail": "matrix-claude.svg",
       "enabled": true
     },
     {
@@ -134,7 +134,7 @@
       "distDir": "dist",
       "category": "puzzle",
       "ageGroup": "6+",
-      "thumbnail": "matrix-codex.png",
+      "thumbnail": "matrix-codex.svg",
       "enabled": true
     },
     {
@@ -149,7 +149,7 @@
       "distDir": "dist",
       "category": "action",
       "ageGroup": "5+",
-      "thumbnail": "breakout-claude.png",
+      "thumbnail": "breakout-claude.svg",
       "enabled": true
     },
     {
@@ -164,7 +164,7 @@
       "distDir": "dist",
       "category": "action",
       "ageGroup": "5+",
-      "thumbnail": "breakout-codex.png",
+      "thumbnail": "breakout-codex.svg",
       "enabled": true
     },
     {
@@ -179,7 +179,7 @@
       "distDir": "dist",
       "category": "casual",
       "ageGroup": "6+",
-      "thumbnail": "ball.png",
+      "thumbnail": "ball.svg",
       "enabled": true
     }
   ]

@@ -4,6 +4,19 @@
   "autoBuild": true,
   "games": [
     {
+      "id": "bopomofo-fun",
+      "name": "注音樂園",
+      "nameEn": "Bopomofo Fun",
+      "description": "聽聲音找出對的注音符號",
+      "path": "bopomofo-fun",
+      "type": "static",
+      "entry": "index.html",
+      "category": "education",
+      "ageGroup": "4-6",
+      "thumbnail": "bopomofo-fun.svg",
+      "enabled": true
+    },
+    {
       "id": "balloon-popper",
       "name": "氣球波波",
       "nameEn": "Balloon Popper",

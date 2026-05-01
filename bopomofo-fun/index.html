@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>注音樂園</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🎵 注音樂園</h1>
+    <div class="hud">
+      <span class="score-display">⭐ <span id="score">0</span></span>
+      <button id="muteButton" class="icon-btn" aria-pressed="false" title="切換聲音">🔈</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="startScreen" class="screen">
+      <div class="start-mascot">🐼</div>
+      <p class="start-text">學習注音符號</p>
+      <button id="startButton" class="btn-primary">開始遊戲</button>
+    </div>
+
+    <div id="gameScreen" class="screen" hidden>
+      <p id="instruction" class="instruction"></p>
+      <button id="replayButton" class="btn-replay" hidden>🔁 再聽一次</button>
+      <div id="choices" class="choices"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div id="milestoneScreen" class="screen" hidden>
+      <div class="milestone-stars" id="milestoneStars"></div>
+      <p class="milestone-text" id="milestoneText"></p>
+      <button id="continueButton" class="btn-primary">繼續挑戰</button>
+      <button id="restartButton" class="btn-secondary">重新開始</button>
+    </div>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

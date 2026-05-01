@@ -1,0 +1,5 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#FFD93D"/>
+  <text x="50%" y="44%" font-family="system-ui, sans-serif" font-size="90" text-anchor="middle" dominant-baseline="middle" fill="#333" font-weight="900">ㄅㄆㄇ</text>
+  <text x="50%" y="78%" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="#555">注音樂園</text>
+</svg>

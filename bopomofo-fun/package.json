@@ -1,0 +1,8 @@
+{
+  "name": "bopomofo-fun",
+  "version": "1.0.0",
+  "description": "認識注音符號的兒童遊戲",
+  "scripts": {
+    "dev": "bunx serve . -p 8080"
+  }
+}

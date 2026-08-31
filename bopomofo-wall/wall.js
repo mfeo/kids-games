@@ -67,16 +67,11 @@ function makeCell(cell) {
   symbolEl.textContent = cell.symbol;
   btn.appendChild(symbolEl);
 
-  if (cell.type === 'tone') {
-    const nameEl = document.createElement('span');
-    nameEl.className = 'cell__name';
-    nameEl.textContent = cell.name;
-    btn.appendChild(nameEl);
-  }
-
+  // Every cell keeps to two lines so all of them fit the same row height.
   const exampleEl = document.createElement('span');
   exampleEl.className = 'cell__example';
-  exampleEl.textContent = `${cell.emoji} ${cell.word}`;
+  exampleEl.textContent =
+    cell.type === 'tone' ? `${cell.name} ${cell.emoji}${cell.word}` : `${cell.emoji} ${cell.word}`;
   btn.appendChild(exampleEl);
 
   btn.addEventListener('click', () => {

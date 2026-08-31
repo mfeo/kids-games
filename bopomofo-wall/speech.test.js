@@ -54,6 +54,20 @@ describe('buildSpeechText', () => {
     expect(buildSpeechText(null, { mode: 'withWord' })).toBe('');
   });
 
+  test('an explicit word overrides the default example', () => {
+    expect(buildSpeechText(bo, { mode: 'withWord', word: '筆' })).toBe('ㄅ，筆');
+    expect(buildSpeechText(secondTone, { word: '魚' })).toBe('二聲，魚');
+  });
+
+  test('falls back to the default example when no word is given', () => {
+    expect(buildSpeechText(bo, { mode: 'withWord', word: '' })).toBe('ㄅ，波');
+    expect(buildSpeechText(bo, { mode: 'withWord', word: undefined })).toBe('ㄅ，波');
+  });
+
+  test('an overriding word never changes bare-symbol mode', () => {
+    expect(buildSpeechText(bo, { mode: 'symbol', hasChineseVoice: true, word: '筆' })).toBe('ㄅ');
+  });
+
   test('does not mutate the cell it is given', () => {
     const before = JSON.stringify(bo);
     buildSpeechText(bo, { mode: 'withWord', hasChineseVoice: false });

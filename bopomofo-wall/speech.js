@@ -20,15 +20,18 @@ export function pickVoice(voices) {
  * Decide what text to hand to the speech engine for one cell.
  *
  * Tone marks are never speakable, so they always use their spoken name.
+ * `word` overrides which example word is spoken, so cycling through a cell's
+ * examples changes what the child hears as well as what is shown.
  * Symbols are spoken alone in 'symbol' mode, but only when a Chinese voice was
  * found - without one the engine is unlikely to read a bare Bopomofo symbol,
  * so we degrade to "symbol, example word" which any engine can handle.
  */
-export function buildSpeechText(cell, { mode = 'symbol', hasChineseVoice = true } = {}) {
+export function buildSpeechText(cell, { mode = 'symbol', hasChineseVoice = true, word } = {}) {
   if (!cell) return '';
-  if (cell.type === 'tone') return `${cell.name}，${cell.word}`;
+  const example = word || cell.word;
+  if (cell.type === 'tone') return `${cell.name}，${example}`;
   if (mode === 'symbol' && hasChineseVoice) return cell.symbol;
-  return `${cell.symbol}，${cell.word}`;
+  return `${cell.symbol}，${example}`;
 }
 
 /**
@@ -110,9 +113,9 @@ export function unlockSpeech() {
  * speech is unavailable) so callers can chain utterances without guessing at
  * durations, which differ per device.
  */
-export function speakCell(cell, { mode = 'symbol', rate = 0.7, onEnd } = {}) {
+export function speakCell(cell, { mode = 'symbol', rate = 0.7, word, onEnd } = {}) {
   const s = synth();
-  const text = buildSpeechText(cell, { mode, hasChineseVoice: hasChineseVoice() });
+  const text = buildSpeechText(cell, { mode, hasChineseVoice: hasChineseVoice(), word });
   if (!s || !text) {
     onEnd?.();
     return;

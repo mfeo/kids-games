@@ -7,6 +7,7 @@ import {
   MEDIALS,
   FINALS,
   findSymbol,
+  exampleAt,
 } from './bopomofo-data.js';
 
 describe('symbol inventory', () => {
@@ -54,6 +55,74 @@ describe('cell shape', () => {
     for (const cell of SYMBOLS) {
       expect(cell.wordZhuyin, `${cell.symbol} -> ${cell.word}`).toContain(cell.symbol);
     }
+  });
+});
+
+describe('example words', () => {
+  test('every cell offers at least three examples', () => {
+    for (const cell of ALL_CELLS) {
+      expect(cell.words.length, `${cell.symbol} words`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test('every example carries a word, its zhuyin and an emoji', () => {
+    for (const cell of ALL_CELLS) {
+      for (const word of cell.words) {
+        expect(word.word, `${cell.symbol} word`).toBeTruthy();
+        expect(word.zhuyin, `${cell.symbol} ${word.word} zhuyin`).toBeTruthy();
+        expect(word.emoji, `${cell.symbol} ${word.word} emoji`).toBeTruthy();
+      }
+    }
+  });
+
+  test('a cell never repeats the same example word', () => {
+    for (const cell of ALL_CELLS) {
+      const words = cell.words.map((word) => word.word);
+      expect(new Set(words).size, `${cell.symbol}`).toBe(words.length);
+    }
+  });
+
+  test('every example of a symbol is spelled with that symbol', () => {
+    for (const cell of SYMBOLS) {
+      for (const word of cell.words) {
+        expect(word.zhuyin, `${cell.symbol} -> ${word.word}`).toContain(cell.symbol);
+      }
+    }
+  });
+
+  test('the flattened default example mirrors the first entry', () => {
+    for (const cell of ALL_CELLS) {
+      expect(cell.word).toBe(cell.words[0].word);
+      expect(cell.wordZhuyin).toBe(cell.words[0].zhuyin);
+      expect(cell.emoji).toBe(cell.words[0].emoji);
+    }
+  });
+});
+
+describe('exampleAt', () => {
+  const cell = findSymbol('ㄅ');
+
+  test('returns the examples in order', () => {
+    expect(exampleAt(cell, 0)).toBe(cell.words[0]);
+    expect(exampleAt(cell, 2)).toBe(cell.words[2]);
+  });
+
+  test('wraps around so repeated taps keep cycling', () => {
+    expect(exampleAt(cell, cell.words.length)).toBe(cell.words[0]);
+    expect(exampleAt(cell, cell.words.length + 1)).toBe(cell.words[1]);
+  });
+
+  test('handles a negative index without falling off the array', () => {
+    expect(exampleAt(cell, -1)).toBe(cell.words[cell.words.length - 1]);
+  });
+
+  test('defaults to the first example', () => {
+    expect(exampleAt(cell)).toBe(cell.words[0]);
+  });
+
+  test('returns null when there is nothing to show', () => {
+    expect(exampleAt(undefined, 0)).toBeNull();
+    expect(exampleAt({ symbol: 'x', words: [] }, 0)).toBeNull();
   });
 });
 

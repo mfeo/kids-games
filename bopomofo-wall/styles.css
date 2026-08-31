@@ -224,6 +224,14 @@ body {
   text-overflow: ellipsis;
 }
 
+/*
+ * With the example line hidden the glyph gets the whole cell, which is the
+ * point of the toggle: bigger symbols once the picture cue is no longer needed.
+ */
+.hide-examples .cell__example { display: none; }
+
+.hide-examples .cell__symbol { font-size: min(72cqh, 74cqw, 72px); }
+
 .cell--empty {
   background: transparent;
   box-shadow: none;
@@ -238,6 +246,10 @@ body {
   text-align: center;
   font-size: 14px;
   color: var(--muted);
+  /* Kept to one line so it can never steal height from the chart. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /*
@@ -253,4 +265,17 @@ body {
   .group--initials { flex: 3 1 0; }
   .group--finals { flex: 2 1 0; }
 
+}
+
+/*
+ * Narrow phones: four control pills plus the title wrapped into three rows and
+ * ate a quarter of the screen, which starved the chart. Shrink the chrome so
+ * the symbols keep the height.
+ */
+@media (max-width: 520px) {
+  .header { padding: 6px 8px; gap: 4px 6px; }
+  .title { font-size: 15px; }
+  .pill { padding: 4px 8px; font-size: 11px; border-width: 1px; }
+  .pill--slider input { width: 52px; }
+  .status { padding: 2px 8px 5px; font-size: 12px; }
 }

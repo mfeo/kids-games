@@ -1,0 +1,9 @@
+{
+  "name": "bopomofo-wall",
+  "version": "1.0.0",
+  "description": "注音點讀牆：點任一符號即發音，並可測試裝置語音支援度",
+  "scripts": {
+    "dev": "bunx serve . -p 8081",
+    "test": "bun test"
+  }
+}

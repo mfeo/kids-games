@@ -17,6 +17,19 @@
       "enabled": true
     },
     {
+      "id": "bopomofo-wall",
+      "name": "注音點讀牆",
+      "nameEn": "Bopomofo Wall",
+      "description": "點任一注音符號就唸出來的電子字卡",
+      "path": "bopomofo-wall",
+      "type": "static",
+      "entry": "index.html",
+      "category": "education",
+      "ageGroup": "3-8",
+      "thumbnail": "bopomofo-wall.svg",
+      "enabled": true
+    },
+    {
       "id": "balloon-popper",
       "name": "氣球波波",
       "nameEn": "Balloon Popper",

@@ -126,3 +126,4 @@ bun test
 
 - [遊戲設計指南](docs/game-design-guide.md) - 兒童遊戲設計原則與點子
 - [Launcher 架構](launcher/DESIGN.md) - 統一啟動器技術規格
+- [區域網路開放指南](docs/wsl-lan-access.md) - 讓平板／手機連到本機遊戲伺服器（WSL2 + Windows 防火牆設定）

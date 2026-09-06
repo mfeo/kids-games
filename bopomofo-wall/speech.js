@@ -48,7 +48,7 @@ export function estimateSpeechTimeout(text, rate = 1) {
 
 /** Human-readable label for the voice status panel. */
 export function describeVoice(voice) {
-  if (!voice) return '未找到中文語音（將改唸「符號＋例字」）';
+  if (!voice) return '未找到中文語音（注音符號仍可播放教育部錄音；例字與聲調需裝置語音）';
   return `${voice.name}（${voice.lang}）`;
 }
 
@@ -140,7 +140,11 @@ function speakText(text, { rate = 0.7, onEnd } = {}) {
 }
 
 // Official recordings avoid device-specific mispronunciation of bare symbols.
-const recordings = new Map([['ㄅ', 'F1.WAV'], ['ㄆ', 'F2.WAV'], ['ㄈ', 'F4.WAV']]);
+// The handbook puts medials last; this order differs from the wall layout.
+const recordings = new Map(
+  [...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ']
+    .map((symbol, index) => [symbol, `F${index + 1}.WAV`]),
+);
 let cancelRecording = null;
 
 export function speakCell(cell, { mode = 'symbol', rate = 0.7, word, onEnd } = {}) {

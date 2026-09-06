@@ -45,7 +45,11 @@ afterEach(() => {
   loadVoice();
 });
 
-for (const [symbol, file] of [['ㄅ', 'F1.WAV'], ['ㄆ', 'F2.WAV'], ['ㄈ', 'F4.WAV']]) {
+// File order from the Ministry of Education handbook, not the wall layout.
+const officialOrder = [...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ'];
+
+for (const [index, symbol] of officialOrder.entries()) {
+  const file = `F${index + 1}.WAV`;
   test(`${symbol} plays its official recording without synthesizing the symbol`, () => {
     let ended = 0;
     speakCell(findSymbol(symbol), { onEnd: () => ended++ });
@@ -128,15 +132,19 @@ test('a new tap cancels the old recording and ignores its late completion', () =
   speakCell(findSymbol('ㄇ'));
   lateEnd();
   expect(clips[0].paused).toBe(true);
-  expect(utterances.map((u) => u.text)).toEqual(['ㄇ']);
+  expect(clips).toHaveLength(2);
+  expect(String(clips[1].src)).toEndWith('/audio/F3.WAV');
+  expect(clips[1].paused).toBe(false);
+  expect(utterances).toHaveLength(0);
   expect(ended).toBe(0);
 });
 
-test('unaffected symbols and tones keep their existing speech', () => {
+test('switching from a recorded symbol to a tone preserves tone speech', () => {
   speakCell(findSymbol('ㄇ'));
   speakCell(findSymbol('ˊ'));
-  expect(clips).toHaveLength(0);
-  expect(utterances.map((u) => u.text)).toEqual(['ㄇ', '二聲，麻']);
+  expect(clips).toHaveLength(1);
+  expect(clips[0].paused).toBe(true);
+  expect(utterances.map((u) => u.text)).toEqual(['二聲，麻']);
 });
 
 test('missing cells complete without playback or changes to the source cell', () => {
@@ -150,3 +158,27 @@ test('missing cells complete without playback or changes to the source cell', ()
   speakCell(cell, { word: '筆' });
   expect(JSON.stringify(cell)).toBe(before);
 });
+
+for (const symbol of officialOrder) {
+  test(`${symbol} keeps the selected example separate from its recording`, () => {
+    const cell = findSymbol(symbol);
+    const before = JSON.stringify(cell);
+    const word = cell.words.at(-1).word;
+    let ended = 0;
+    speakCell(cell, { mode: 'withWord', word, onEnd: () => ended++ });
+    expect(utterances).toHaveLength(0);
+    clips[0].onended();
+    expect(utterances.map((u) => u.text)).toEqual([word]);
+    utterances[0].onend();
+    expect(ended).toBe(1);
+    expect(JSON.stringify(cell)).toBe(before);
+  });
+
+  test(`${symbol} plays without installed Chinese voices`, () => {
+    window.speechSynthesis.getVoices = () => [];
+    loadVoice();
+    speakCell(findSymbol(symbol));
+    expect(clips).toHaveLength(1);
+    expect(utterances).toHaveLength(0);
+  });
+}

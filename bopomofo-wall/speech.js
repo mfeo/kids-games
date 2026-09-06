@@ -113,9 +113,8 @@ export function unlockSpeech() {
  * speech is unavailable) so callers can chain utterances without guessing at
  * durations, which differ per device.
  */
-export function speakCell(cell, { mode = 'symbol', rate = 0.7, word, onEnd } = {}) {
+function speakText(text, { rate = 0.7, onEnd } = {}) {
   const s = synth();
-  const text = buildSpeechText(cell, { mode, hasChineseVoice: hasChineseVoice(), word });
   if (!s || !text) {
     onEnd?.();
     return;
@@ -140,6 +139,62 @@ export function speakCell(cell, { mode = 'symbol', rate = 0.7, word, onEnd } = {
   s.speak(utt);
 }
 
+// Official recordings avoid device-specific mispronunciation of bare symbols.
+const recordings = new Map([['ㄅ', 'F1.WAV'], ['ㄆ', 'F2.WAV'], ['ㄈ', 'F4.WAV']]);
+let cancelRecording = null;
+
+export function speakCell(cell, { mode = 'symbol', rate = 0.7, word, onEnd } = {}) {
+  stopSpeech();
+  const file = cell?.type === 'symbol' ? recordings.get(cell.symbol) : null;
+  if (!file) {
+    speakText(buildSpeechText(cell, { mode, hasChineseVoice: hasChineseVoice(), word }), { rate, onEnd });
+    return;
+  }
+
+  // Never fall back to synthesizing a symbol known to be mispronounced.
+  // Completion on failure also lets the full-wall check move to its next cell.
+  let audio;
+  let watchdog;
+  let settled = false;
+  const cleanup = () => {
+    clearTimeout(watchdog);
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+    }
+    cancelRecording = null;
+  };
+  const finish = (completed = false) => {
+    if (settled) return;
+    settled = true;
+    cleanup();
+    if (completed && mode === 'withWord') {
+      speakText(word || cell.word, { rate, onEnd });
+    } else {
+      onEnd?.();
+    }
+  };
+  cancelRecording = () => {
+    settled = true;
+    cleanup();
+  };
+  try {
+    audio = new Audio();
+    audio.src = new URL(`./audio/${file}`, import.meta.url).href;
+    audio.playbackRate = Number.isFinite(rate) && rate > 0 ? rate : 0.7;
+    audio.preservesPitch = true;
+    audio.onended = () => finish(true);
+    audio.onerror = () => finish();
+    watchdog = setTimeout(() => finish(), 1500 + 5000 / audio.playbackRate);
+    // Call play synchronously within the tap, as required by mobile browsers.
+    audio.play()?.catch(() => finish());
+  } catch {
+    finish();
+  }
+}
+
 export function stopSpeech() {
+  cancelRecording?.();
   synth()?.cancel();
 }

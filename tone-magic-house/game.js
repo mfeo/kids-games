@@ -1,10 +1,18 @@
-import { TONES } from './data.js';
+import { TONES, GROUPS } from './data.js';
 import { explore, challenge, playback, choose, nextQuestion } from './model.js';
 import { createPlayer } from './player.js';
 const $ = (id) => document.getElementById(id);
 const player = createPlayer();
 let state = null;
 let family = 'ma';
+
+// Derive the picker from the curriculum so every supported family is reachable.
+$('family').replaceChildren(...GROUPS.map((group) => {
+  const option = document.createElement('option');
+  option.value = group.id;
+  option.textContent = `${group.base} · ${group.examples.map((word) => word.word).join('')}`;
+  return option;
+}));
 
 for (const tone of TONES) {
   const button = document.createElement('button'); button.type = 'button'; button.className = 'tone'; button.dataset.tone = tone.number;

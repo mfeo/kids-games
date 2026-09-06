@@ -103,7 +103,9 @@ try {
  await page.setViewportSize({width:820,height:1180}); await page.goto(url('tone-magic-house'));
  await page.click('#start');
  await finishAudio();
- for (const family of ['ma','yi','tang']) {
+ const families = ['ma','yi','tang','ba','da','tu','ji','wu'];
+ assert.deepEqual(await page.locator('#family option').evaluateAll(options => options.map(option => option.value)), families);
+ for (const family of families) {
    await page.selectOption('#family',family);
    for (let tone=1;tone<=4;tone++) {
      await page.click(`[data-tone="${tone}"]`);
@@ -142,5 +144,5 @@ try {
  await page.click('#back-explore'); await page.click('#home');
  assert.equal(await page.evaluate(()=>window.testAudio.paused),true);
  assert.deepEqual(errors,[]);
- console.log('通過：魔法屋十二個錄音對應、音節切換、答案隱藏、八題流程、重新開始、播放重試與手機版面。');
+ console.log('通過：魔法屋三十二個錄音對應、音節切換、答案隱藏、八題流程、重新開始、播放重試與手機版面。');
 } finally { await browser.close(); }

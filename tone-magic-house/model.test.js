@@ -81,3 +81,23 @@ test('invalid selections, events, families and recording paths cannot change gam
 });
 for (const value of [-1, 1, NaN, Infinity]) test(`invalid randomness ${value} throws`, () => expect(() => challenge('ma', () => value)).toThrow(RangeError));
 for (const value of [0, 1 - Number.EPSILON]) test(`random boundary ${value} preserves balanced tones`, () => expect(challenge('ma', () => value).deck).toHaveLength(8));
+
+const additions = [
+  ['ba', 'ㄅㄚ', '八拔把爸'], ['da', 'ㄉㄚ', '搭答打大'],
+  ['tu', 'ㄊㄨ', '禿圖土兔'], ['ji', 'ㄐㄧ', '雞急擠寄'], ['wu', 'ㄨ', '烏無五霧'],
+];
+for (const [id, base, words] of additions) {
+  test(`${id} exposes the four verified tone examples and supports challenge mode`, () => {
+    const group = GROUPS.find((item) => item.id === id);
+    expect(group).toBeDefined();
+    expect(group.base).toBe(base);
+    expect(group.examples.map((word) => word.word).join('')).toBe(words);
+    expect(group.examples.map((word) => word.tone)).toEqual([1, 2, 3, 4]);
+    for (let tone = 1; tone <= 4; tone++) {
+      expect(choose(explore(id), tone).word.id).toBe(`${id}${tone}`);
+    }
+    const state = playback(challenge(id, seeded(1)), 'ready');
+    expect(state.deck.every((word) => word.id.startsWith(id))).toBe(true);
+    expect(choose(state, state.word.tone).score).toBe(1);
+  });
+}

@@ -30,6 +30,19 @@
       "enabled": true
     },
     {
+      "id": "sound-hide-and-seek",
+      "name": "聲音捉迷藏",
+      "nameEn": "Sound Hide and Seek",
+      "description": "豎起小耳朵，聽注音找出藏起來的聲音",
+      "path": "sound-hide-and-seek",
+      "type": "static",
+      "entry": "index.html",
+      "category": "education",
+      "ageGroup": "4-6",
+      "thumbnail": "sound-hide-and-seek.svg",
+      "enabled": true
+    },
+    {
       "id": "balloon-popper",
       "name": "氣球波波",
       "nameEn": "Balloon Popper",

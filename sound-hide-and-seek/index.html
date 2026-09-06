@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf6ef">
+  <title>聲音捉迷藏</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><span aria-hidden="true">🌳</span> 聲音捉迷藏</a>
+    <span class="header-note">小耳朵，大發現</span>
+  </header>
+  <main>
+    <section id="welcome" class="panel welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">注音森林 · 聽音小冒險</p>
+      <div class="mascot" aria-hidden="true">🦉<span>♪</span></div>
+      <h1 id="welcome-title">聲音躲起來了！</h1>
+      <p class="intro">豎起小耳朵，聽一聽。<br>找到聲音的注音好朋友。</p>
+      <fieldset>
+        <legend>今天去哪裡找？</legend>
+        <label class="scope"><input type="radio" name="scope" value="beginner" checked><span><strong>🌱 小小森林</strong><small>先認識 ㄅ ㄆ ㄇ ㄈ</small></span></label>
+        <label class="scope"><input type="radio" name="scope" value="all"><span><strong>🌳 大大森林</strong><small>探索全部 37 個注音</small></span></label>
+      </fieldset>
+      <button id="start" class="primary">▶ 出發！聽聲音</button>
+      <p class="quiet">每次找 10 個聲音 · 不限時 · 答錯可以再試</p>
+    </section>
+
+    <section id="game" class="panel game" hidden aria-label="聽音找注音">
+      <div class="game-top"><button id="home" class="text-button">⌂ 回到森林</button><span id="round" class="badge"></span></div>
+      <div id="progress" class="progress" aria-label="已找到的聲音"></div>
+      <div class="listening-scene" aria-hidden="true"><span class="leaf">🌿</span><span id="owl">🦉</span><span class="notes">♫</span></div>
+      <h1>是哪個聲音呢？</h1>
+      <p class="intro">聽一聽，再點選下面的注音。</p>
+      <button id="replay" class="listen">🔊 再聽一次</button>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div id="choices" class="choices" role="group" aria-label="注音選項"></div>
+      <button id="next" class="primary next" hidden>找到下一個 →</button>
+    </section>
+
+    <section id="complete" class="panel complete" hidden aria-labelledby="complete-title">
+      <div class="celebration" aria-hidden="true">🌟 🦉 🌟</div>
+      <p class="eyebrow">森林小小聽音家</p>
+      <h1 id="complete-title" tabindex="-1">都找到了！</h1>
+      <p id="result" class="intro"></p>
+      <div class="reward" aria-hidden="true">⭐ ⭐ ⭐ ⭐ ⭐<br>⭐ ⭐ ⭐ ⭐ ⭐</div>
+      <button id="restart" class="primary">↻ 再玩一次</button>
+      <button id="choose-scope" class="text-button">換一座森林</button>
+    </section>
+  </main>
+  <footer>
+    <details><summary>給大人的小提醒與錄音來源</summary>
+      <p>請先確認裝置音量。題目只播放注音，不顯示例字；可重聽、不扣分。錄音無法播放時，請按「重新播放」再試。</p>
+      <p>2017 © 教育部，國語注音符號手冊-開放部件。
+        <a href="https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/">錄音來源</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.zh_TW">創用 CC 姓名標示 4.0 國際授權（Creative Commons Attribution 4.0 International）</a></p>
+    </details>
+  </footer>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

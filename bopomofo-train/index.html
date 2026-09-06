@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf6fb"><title>注音小火車</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a class="brand" href="./">🚂 注音小火車</a><span class="header-note">把聲音裝上車，一起出發！</span></header>
+  <main>
+    <section id="welcome" class="panel welcome">
+      <p class="eyebrow">拼音鐵道 · 小小列車長</p>
+      <div class="welcome-art" aria-hidden="true">☁️<br>🚂 🚃 🚃</div>
+      <h1>注音朋友，上車囉！</h1>
+      <p class="intro">聽一聽，把注音放進車廂。<br>排好順序，小火車就能出發！</p>
+      <fieldset><legend>選一條旅行路線</legend>
+        <label class="scope"><input type="radio" name="level" value="two" checked><span><strong>🌼 兩節小火車</strong><small>兩個注音，輕鬆出發</small></span></label>
+        <label class="scope"><input type="radio" name="level" value="three"><span><strong>🏔️ 三節探險號</strong><small>三個注音，再進一步</small></span></label>
+      </fieldset>
+      <button id="start" class="primary">▶ 開始旅行</button>
+      <p class="quiet">每趟 6 站 · 不限時 · 可以點選或拖曳</p>
+    </section>
+    <section id="game" class="panel game" hidden aria-label="拼音小火車">
+      <div class="game-top"><button id="home" class="text-button">⌂ 回到車站</button><span id="round" class="badge"></span></div>
+      <div id="progress" class="progress"></div>
+      <div class="destination"><span id="picture" aria-hidden="true"></span><div><p class="eyebrow">這一站，接誰上車？</p><h1 id="word"></h1></div></div>
+      <button id="replay" class="listen">🔊 再聽一次</button>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div class="railway"><div id="train" class="train"><span class="engine" aria-hidden="true">🚂</span><div id="slots" class="slots" role="group" aria-label="從左到右的注音車廂"></div></div><div class="tracks" aria-hidden="true"></div></div>
+      <p class="instructions">點注音就上車，也能拖進車廂。<br>放錯了？點車廂，請它下車再試。</p>
+      <div id="choices" class="choices" role="group" aria-label="可上車的注音"></div>
+      <button id="check" class="primary">🚦 排好了，出發！</button>
+      <button id="next" class="primary" hidden>前往下一站 →</button>
+      <p class="quiet">這趟先練一聲字，拼音不標一聲符號。</p>
+    </section>
+    <section id="complete" class="panel complete" hidden>
+      <div class="celebration" aria-hidden="true">🎉 🚂 🎉</div>
+      <p class="eyebrow">小小列車長，任務完成</p><h1 id="complete-title" tabindex="-1">順利抵達終點！</h1>
+      <p id="result" class="intro"></p><div class="reward" aria-hidden="true">⭐ ⭐ ⭐ ⭐ ⭐ ⭐</div>
+      <button id="restart" class="primary">↻ 再搭一趟</button><button id="choose-level" class="text-button">換一條路線</button>
+    </section>
+  </main>
+  <footer><details><summary>給大人的小提醒與錄音來源</summary>
+    <p>先確認音量。每題使用完整音節錄音；兩節車廂練兩個注音，三節車廂練三個注音。答錯不扣分，可調整後再出發。</p>
+    <p>錄音來源：數位發展部，<a href="https://www.cns11643.gov.tw/">CNS11643 中文標準交換碼全字庫網站（政府中文字音資料庫）</a>。依<a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a>使用。</p>
+  </details></footer>
+  <script type="module" src="game.js"></script>
+</body></html>

@@ -43,6 +43,32 @@
       "enabled": true
     },
     {
+      "id": "bopomofo-train",
+      "name": "注音小火車",
+      "nameEn": "Bopomofo Train",
+      "description": "聽音拼注音，讓小火車載著朋友出發",
+      "path": "bopomofo-train",
+      "type": "static",
+      "entry": "index.html",
+      "category": "education",
+      "ageGroup": "4-6",
+      "thumbnail": "bopomofo-train.svg",
+      "enabled": true
+    },
+    {
+      "id": "tone-magic-house",
+      "name": "聲調魔法屋",
+      "nameEn": "Tone Magic House",
+      "description": "換聲調變出新字，再挑戰聽音辨四聲",
+      "path": "tone-magic-house",
+      "type": "static",
+      "entry": "index.html",
+      "category": "education",
+      "ageGroup": "4-6",
+      "thumbnail": "tone-magic-house.svg",
+      "enabled": true
+    },
+    {
       "id": "balloon-popper",
       "name": "氣球波波",
       "nameEn": "Balloon Popper",

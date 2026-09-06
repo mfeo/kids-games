@@ -1,0 +1,11 @@
+{
+  "name": "tone-magic-house",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "聲調魔法屋",
+  "scripts": {
+    "dev": "bunx serve . -l tcp://0.0.0.0:8084",
+    "test": "bun test"
+  }
+}

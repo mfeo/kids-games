@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ma1",
+    "source": "female.zip/F_ma.mp3",
+    "file": "ma1.mp3",
+    "sha256": "8709a5e2da5120b11af7758607691ac35dc6b48c975167c9b9e742d6adf4a4af",
+    "bytes": 12248
+  },
+  {
+    "id": "ma2",
+    "source": "female.zip/F_ma2.mp3",
+    "file": "ma2.mp3",
+    "sha256": "293df234d39250cb0d9e6b1561185de92c568752c5008801b6ee54bb710458b1",
+    "bytes": 16010
+  },
+  {
+    "id": "ma3",
+    "source": "female.zip/F_ma3.mp3",
+    "file": "ma3.mp3",
+    "sha256": "150e907eb6c107b96ad36584a1a93180136012b6b171964738c251f9808ea3b2",
+    "bytes": 20190
+  },
+  {
+    "id": "ma4",
+    "source": "female.zip/F_ma4.mp3",
+    "file": "ma4.mp3",
+    "sha256": "f03d628b176a3a93c8d994df71c837f75e97a98a31d157bae35b5448c6958727",
+    "bytes": 8487
+  },
+  {
+    "id": "yi1",
+    "source": "female.zip/F_yi.mp3",
+    "file": "yi1.mp3",
+    "sha256": "4ebaa98d542a5ea632c54ee38c8fda2cf22c3f655561dc5a1f9945b97494c68f",
+    "bytes": 17682
+  },
+  {
+    "id": "yi2",
+    "source": "female.zip/F_yi2.mp3",
+    "file": "yi2.mp3",
+    "sha256": "25c3a8109c62231867b89f99a259edf5dd661b476abc1cdaae8c9d74d4f3df15",
+    "bytes": 18100
+  },
+  {
+    "id": "yi3",
+    "source": "female.zip/F_yi3.mp3",
+    "file": "yi3.mp3",
+    "sha256": "f1e1502bf809ba9a1c939cae2c2e9207889d91b1a7888ce372b3f1e991ef81b3",
+    "bytes": 21025
+  },
+  {
+    "id": "yi4",
+    "source": "female.zip/F_yi4.mp3",
+    "file": "yi4.mp3",
+    "sha256": "242a910b430cc00c3fbf40d4f46a9cb81956f524cb358a443a679c3b94a5198f",
+    "bytes": 10994
+  },
+  {
+    "id": "tang1",
+    "source": "female.zip/F_tang.mp3",
+    "file": "tang1.mp3",
+    "sha256": "a0acc2d261ca83340840a3bd91a55723131f4a6cc48ba824916f9564ecffa58a",
+    "bytes": 12248
+  },
+  {
+    "id": "tang2",
+    "source": "female.zip/F_tang2.mp3",
+    "file": "tang2.mp3",
+    "sha256": "de86dccec6e357c2265cb2299c65dea8c791f5c5532b9679344d3fc07ef1acfd",
+    "bytes": 15174
+  },
+  {
+    "id": "tang3",
+    "source": "female.zip/F_tang3.mp3",
+    "file": "tang3.mp3",
+    "sha256": "653b16a9740bea6c6d7b6fb78b87a6b0afea07be41c5b6cdd3e227e4387c2b1d",
+    "bytes": 18518
+  },
+  {
+    "id": "tang4",
+    "source": "female.zip/F_tang4.mp3",
+    "file": "tang4.mp3",
+    "sha256": "07663aa354ff3e12521f7bbc1ae5431837d4dcb6bc410153b5e300664ad84e2a",
+    "bytes": 10159
+  }
+]

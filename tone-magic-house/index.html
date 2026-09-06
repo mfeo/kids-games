@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2effb"><title>聲調魔法屋</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a class="brand" href="./">🪄 聲調魔法屋</a><span class="header-note">換個聲調，變出新朋友</span></header>
+  <main>
+    <section id="welcome" class="panel welcome">
+      <p class="eyebrow">聲音實驗室 · 小小魔法師</p><div class="welcome-art" aria-hidden="true">✨ 🏠 ✨</div>
+      <h1>聲音也會變魔法！</h1><p class="intro">同一組注音，換個聲調，<br>聽聽看，會變出什麼字？</p>
+      <p class="preview" aria-hidden="true">媽 <span>→</span> 麻 <span>→</span> 馬 <span>→</span> 罵</p>
+      <button id="start" class="primary">🪄 進入魔法屋</button><p class="quiet">先自由試聽，再挑戰 8 題 · 不限時、不扣分</p>
+    </section>
+    <section id="game" class="panel game" hidden aria-label="聲調魔法實驗室">
+      <div class="game-top"><button id="home" class="text-button">⌂ 回到門口</button><span id="badge" class="badge"></span></div>
+      <div id="explore-tools"><label class="family-label" for="family">今天用哪組注音變魔法？</label><select id="family"><option value="ma">ㄇㄚ · 媽麻馬罵</option><option value="yi">ㄧ · 衣移椅翼</option><option value="tang">ㄊㄤ · 湯糖躺燙</option></select></div>
+      <div id="progress" class="progress" hidden></div>
+      <h1 id="instruction">點聲調，變出新朋友！</h1>
+      <div id="magic-card" class="magic-card"><span id="picture" aria-hidden="true"></span><div><div id="word" class="magic-word"></div><div id="spelling" class="spelling"></div><p id="meaning"></p></div></div>
+      <button id="replay" class="listen">🔊 再聽一次</button>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div id="tones" class="tones" role="group" aria-label="四種聲調"></div>
+      <p id="tone-note" class="quiet">一聲拼在字旁時不標記；ˉ 在這裡用來認識一聲。</p>
+      <button id="challenge" class="primary">✨ 我會了，聽音挑戰！</button>
+      <button id="next" class="primary" hidden>下一個魔法 →</button>
+      <button id="back-explore" class="text-button" hidden>先回去試聽</button>
+    </section>
+    <section id="complete" class="panel complete" hidden>
+      <div class="celebration" aria-hidden="true">✨ 🧙 ✨</div><p class="eyebrow">四聲魔法師</p><h1 id="complete-title" tabindex="-1">魔法成功了！</h1>
+      <p id="result" class="intro"></p><div class="reward" aria-hidden="true">⭐ ⭐ ⭐ ⭐<br>⭐ ⭐ ⭐ ⭐</div>
+      <button id="restart" class="primary">↻ 再挑戰一次</button><button id="choose-family" class="text-button">回去變魔法</button>
+    </section>
+  </main>
+  <footer><details><summary>給大人的小提醒與錄音來源</summary>
+    <p>先確認音量。本遊戲練習一到四聲；線條是幫助記憶的示意圖。三聲在這裡播放單獨字的讀音，在詞句中可能變調。輕聲需要結合前後文，這次先不出題。</p>
+    <p>錄音來源：數位發展部，<a href="https://www.cns11643.gov.tw/">CNS11643 中文標準交換碼全字庫網站（政府中文字音資料庫）</a>。依<a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a>使用。</p>
+  </details></footer>
+  <script type="module" src="game.js"></script>
+</body></html>

@@ -11,7 +11,7 @@
 伺服器已在 WSL 中跑起來後，在**系統管理員 PowerShell** 貼上以下這行，把開頭的 `8081` 換成你的 port：
 
 ```powershell
-$p=8081; Set-NetConnectionProfile -Name "你的網路名稱" -NetworkCategory Private; New-NetFirewallHyperVRule -Name "WSL-$p" -DisplayName "WSL $p" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol TCP -LocalPorts $p -Action Allow; New-NetFirewallRule -DisplayName "WSL $p" -Direction Inbound -Protocol TCP -LocalPort $p -Action Allow -Profile Private
+$p=8081; Get-NetConnectionProfile -InterfaceIndex (Get-NetRoute -DestinationPrefix 0.0.0.0/0 | Sort-Object RouteMetric | Select-Object -First 1).InterfaceIndex | Set-NetConnectionProfile -NetworkCategory Private; New-NetFirewallHyperVRule -Name "WSL-$p" -DisplayName "WSL $p" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol TCP -LocalPorts $p -Action Allow; New-NetFirewallRule -DisplayName "WSL $p" -Direction Inbound -Protocol TCP -LocalPort $p -Action Allow -Profile Private
 ```
 
 不需要重啟 WSL 或 Windows，立即生效。接著從其他裝置開 `http://<WSL的IP>:<port>`。
@@ -34,6 +34,8 @@ $p=8081; Set-NetConnectionProfile -Name "你的網路名稱" -NetworkCategory Pr
 ### 關於 Public / Private
 
 `NetworkCategory` 是 Windows 對目前連線網路的信任分類。`Public`（公用網路）政策最嚴格，部分規則不生效；家用路由器可安全地設為 `Private`（私人網路）。
+
+快速版裡不用手打網路名稱：`Get-NetRoute -DestinationPrefix 0.0.0.0/0` 取得持有**預設路由**（所有非本地流量的出口）的介面，也就是目前實際上網用的那張網卡，再把它的設定檔交給 `Set-NetConnectionProfile`。這樣就不會連 VPN 或虛擬網卡的設定檔一起改掉。多筆預設路由時以 `RouteMetric`（路由成本，越小越優先）排序取第一筆。
 
 若不想改網路分類，就把主機規則的 `-Profile Private` 改成 `-Profile Any`。代價是這個 port 在日後連到任何公共 Wi-Fi 時也會開著。
 
@@ -84,7 +86,7 @@ Remove-NetFirewallRule -DisplayName "WSL 8081"
 Remove-NetFirewallHyperVRule -Name "WSL-8081"
 
 # 網路分類改回公用（若當初改過）
-Set-NetConnectionProfile -Name "你的網路名稱" -NetworkCategory Public
+Get-NetConnectionProfile -InterfaceIndex (Get-NetRoute -DestinationPrefix 0.0.0.0/0 | Sort-Object RouteMetric | Select-Object -First 1).InterfaceIndex | Set-NetConnectionProfile -NetworkCategory Public
 ```
 
 ---

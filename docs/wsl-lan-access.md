@@ -8,17 +8,10 @@
 
 ## 快速版
 
-伺服器已在 WSL 中跑起來後，在**系統管理員 PowerShell** 執行以下三行，把 `8081` 換成你的 port：
+伺服器已在 WSL 中跑起來後，在**系統管理員 PowerShell** 貼上以下這行，把開頭的 `8081` 換成你的 port：
 
 ```powershell
-Set-NetConnectionProfile -Name "你的網路名稱" -NetworkCategory Private
-
-New-NetFirewallHyperVRule -Name "WSL-8081" -DisplayName "WSL 8081" `
-  -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' `
-  -Protocol TCP -LocalPorts 8081 -Action Allow
-
-New-NetFirewallRule -DisplayName "WSL 8081" -Direction Inbound `
-  -Protocol TCP -LocalPort 8081 -Action Allow -Profile Private
+$p=8081; Set-NetConnectionProfile -Name "你的網路名稱" -NetworkCategory Private; New-NetFirewallHyperVRule -Name "WSL-$p" -DisplayName "WSL $p" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol TCP -LocalPorts $p -Action Allow; New-NetFirewallRule -DisplayName "WSL $p" -Direction Inbound -Protocol TCP -LocalPort $p -Action Allow -Profile Private
 ```
 
 不需要重啟 WSL 或 Windows，立即生效。接著從其他裝置開 `http://<WSL的IP>:<port>`。

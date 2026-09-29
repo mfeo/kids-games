@@ -17,7 +17,8 @@ restart its server to refresh the game list.
 
 ## Rules
 
-- Six non-repeating words per trip, with two-symbol and three-symbol levels.
+- Six non-repeating words per trip, drawn from 22 two-symbol or 14
+  three-symbol words.
 - Four or five shuffled tiles include the correct symbols and two distractors.
 - All words use first tone, conventionally unmarked in their spelling.
 - Click a tile for the next empty carriage or drag it into a specific carriage.

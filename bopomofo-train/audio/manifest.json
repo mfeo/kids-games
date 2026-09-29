@@ -56,6 +56,104 @@
     "bytes": 24787
   },
   {
+    "id": "tang1",
+    "source": "female.zip/F_tang.mp3",
+    "file": "tang1.mp3",
+    "sha256": "a0acc2d261ca83340840a3bd91a55723131f4a6cc48ba824916f9564ecffa58a",
+    "bytes": 12248
+  },
+  {
+    "id": "ti1",
+    "source": "female.zip/F_ti.mp3",
+    "file": "ti1.mp3",
+    "sha256": "f72682d0170ecc14cbd30c8b4665f69aaa40a5fece9bec7e95e8e2b03797e356",
+    "bytes": 11412
+  },
+  {
+    "id": "pai1",
+    "source": "female.zip/F_pai.mp3",
+    "file": "pai1.mp3",
+    "sha256": "6cdffc65d384be3d9b63b27edeee5bda0abf343f1b7d44d042d43fc700caded3",
+    "bytes": 18100
+  },
+  {
+    "id": "ku1",
+    "source": "female.zip/F_ku.mp3",
+    "file": "ku1.mp3",
+    "sha256": "a5b026faec0e97dd4a8d9d402b3195f56e0d86599ced26dd8dc3d66881daab12",
+    "bytes": 12666
+  },
+  {
+    "id": "ca1",
+    "source": "female.zip/F_ca.mp3",
+    "file": "ca1.mp3",
+    "sha256": "fc6f45838f94840fa9a6dab198719a090f94a9ea54a83f8cbb0d1b9429f41b7b",
+    "bytes": 15592
+  },
+  {
+    "id": "san1",
+    "source": "female.zip/F_san.mp3",
+    "file": "san1.mp3",
+    "sha256": "eec562b79ad3727096996e8e9ea6ab18b77afbd7b5c8ac716685abdfc3733831",
+    "bytes": 18936
+  },
+  {
+    "id": "zhen1",
+    "source": "female.zip/F_zhen.mp3",
+    "file": "zhen1.mp3",
+    "sha256": "c00c01b4d3cf5f6c1400f8c2721a483967e39d4b604110fcf445f858220338ec",
+    "bytes": 16846
+  },
+  {
+    "id": "deng1",
+    "source": "female.zip/F_deng.mp3",
+    "file": "deng1.mp3",
+    "sha256": "3e7d84c0bb818db80ea88daeac75cd2b48a6dd9c54d62a17873e9cb7b1729e0c",
+    "bytes": 14338
+  },
+  {
+    "id": "feng1",
+    "source": "female.zip/F_feng.mp3",
+    "file": "feng1.mp3",
+    "sha256": "3287ab962494a95584cd7e2a0ad7f8817efc1ea5ef3fa76a7ff46661eaf29719",
+    "bytes": 18100
+  },
+  {
+    "id": "ji1",
+    "source": "female.zip/F_ji.mp3",
+    "file": "ji1.mp3",
+    "sha256": "7f1a259378e5558db394b7afabb64d1de23da2f0b2bfe77c4af3eedd8421659f",
+    "bytes": 17682
+  },
+  {
+    "id": "shu1",
+    "source": "female.zip/F_shu.mp3",
+    "file": "shu1.mp3",
+    "sha256": "7c646bb5fc49fcee08c8eb0f92ec93b00254523ce937f5988d814e76c023d0d1",
+    "bytes": 16846
+  },
+  {
+    "id": "ge1",
+    "source": "female.zip/F_ge.mp3",
+    "file": "ge1.mp3",
+    "sha256": "f6994af05604ed651497ffa247268783f1caed333298cb849a6d86943840975d",
+    "bytes": 11830
+  },
+  {
+    "id": "wa1",
+    "source": "female.zip/F_wa.mp3",
+    "file": "wa1.mp3",
+    "sha256": "0a6d8a8645ad97b2ca75da6b61432f52cad19224cf3508445928370f3d1b4851",
+    "bytes": 16846
+  },
+  {
+    "id": "ya1",
+    "source": "female.zip/F_ya.mp3",
+    "file": "ya1.mp3",
+    "sha256": "83ac25edb5587c386bc7fe6296daf6a47fbc8619a918881e885111042e8cabe7",
+    "bytes": 16846
+  },
+  {
     "id": "hua1",
     "source": "female.zip/F_hua.mp3",
     "file": "hua1.mp3",
@@ -96,5 +194,61 @@
     "file": "chuang1.mp3",
     "sha256": "68703238595bd6ba6d801291e6123cdb14e463fbf9ee9540de722c539cd2003b",
     "bytes": 20608
+  },
+  {
+    "id": "guo1",
+    "source": "female.zip/F_guo.mp3",
+    "file": "guo1.mp3",
+    "sha256": "ef0ded5e470c08571ffa57c9240110de0fb5a7cb971a469a7284312d2e226c18",
+    "bytes": 11830
+  },
+  {
+    "id": "qiu1",
+    "source": "female.zip/F_qiu.mp3",
+    "file": "qiu1.mp3",
+    "sha256": "01d5b6d441fa399385c2fe50a293168a4228d4f58388314ed19420ed60db45a2",
+    "bytes": 17682
+  },
+  {
+    "id": "xing1",
+    "source": "female.zip/F_xing.mp3",
+    "file": "xing1.mp3",
+    "sha256": "a6e3544b515f1b2bc0f46abdb2217c2a11fad7247a84931ba23f1059ca6de39a",
+    "bytes": 19354
+  },
+  {
+    "id": "bing1",
+    "source": "female.zip/F_bing.mp3",
+    "file": "bing1.mp3",
+    "sha256": "c2ec2c978e60062b4c7a073bf3390c409aa5bad73d822721d439444c3715b429",
+    "bytes": 16010
+  },
+  {
+    "id": "xin1",
+    "source": "female.zip/F_xin.mp3",
+    "file": "xin1.mp3",
+    "sha256": "f27c96cd789a8512362c5267f5408c9e0767b22ab80e2b0395312d8a2344e6ac",
+    "bytes": 15592
+  },
+  {
+    "id": "zhong1",
+    "source": "female.zip/F_zhong.mp3",
+    "file": "zhong1.mp3",
+    "sha256": "500c1ad9d64bff9a8d3e13b341663c912db3ef2a33dd02f4b9b31d5b2f5b3084",
+    "bytes": 15174
+  },
+  {
+    "id": "xiang1",
+    "source": "female.zip/F_xiang.mp3",
+    "file": "xiang1.mp3",
+    "sha256": "a4099d7216148d73fcc8c23c16549e5347b4a6cc3fe807dd3d9112ed835448f1",
+    "bytes": 16846
+  },
+  {
+    "id": "tian1",
+    "source": "female.zip/F_tian.mp3",
+    "file": "tian1.mp3",
+    "sha256": "f893394d4d72bdb6c7c1489b76a0da3e0141357381f0245963e6930c37c9e017",
+    "bytes": 13920
   }
 ]

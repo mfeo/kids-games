@@ -89,8 +89,8 @@ test('restarting resets progress without modifying the prior game', () => {
   expect(JSON.stringify(state)).toBe(before);
 });
 test('all vocabulary has distinct two or three symbol first-tone spelling', () => {
-  expect(WORDS).toHaveLength(14);
-  expect(new Set(WORDS.map((w) => w.id)).size).toBe(14);
+  expect(WORDS).toHaveLength(36);
+  expect(new Set(WORDS.map((w) => w.id)).size).toBe(36);
   for (const word of WORDS) {
     expect(word.id.endsWith('1')).toBe(true);
     expect(word.parts.join('')).toBe(word.zhuyin);
@@ -98,6 +98,29 @@ test('all vocabulary has distinct two or three symbol first-tone spelling', () =
     expect([2, 3]).toContain(word.parts.length);
   }
 });
+test('the curriculum lists every first-tone word with its spelling and picture', () => {
+  expect(WORDS.map((w) => `${w.word}${w.zhuyin}${w.emoji}`)).toEqual([
+    '貓ㄇㄠ🐱', '包ㄅㄠ🎒', '刀ㄉㄠ🍴', '飛ㄈㄟ🕊️', '豬ㄓㄨ🐷', '車ㄔㄜ🚗', '山ㄕㄢ⛰️', '杯ㄅㄟ🥤',
+    '湯ㄊㄤ🍲', '梯ㄊㄧ🪜', '拍ㄆㄞ👏', '哭ㄎㄨ😭', '擦ㄘㄚ🧽', '三ㄙㄢ3️⃣', '針ㄓㄣ🪡',
+    '燈ㄉㄥ💡', '風ㄈㄥ🌬️', '雞ㄐㄧ🐔', '書ㄕㄨ📖', '歌ㄍㄜ🎵', '蛙ㄨㄚ🐸', '鴨ㄧㄚ🦆',
+    '花ㄏㄨㄚ🌸', '瓜ㄍㄨㄚ🍉', '蝦ㄒㄧㄚ🦐', '家ㄐㄧㄚ🏠', '光ㄍㄨㄤ☀️', '窗ㄔㄨㄤ🪟',
+    '鍋ㄍㄨㄛ🍳', '秋ㄑㄧㄡ🍂', '星ㄒㄧㄥ⭐', '冰ㄅㄧㄥ🧊', '心ㄒㄧㄣ❤️', '鐘ㄓㄨㄥ⏰', '箱ㄒㄧㄤ📦', '天ㄊㄧㄢ🌤️',
+  ]);
+  expect(new Set(WORDS.map((w) => w.emoji)).size).toBe(WORDS.length);
+});
+for (const [level, size] of [['two', 22], ['three', 14]]) {
+  test(`${level}: trips draw from all ${size} words and vary between seeds`, () => {
+    const seen = new Set();
+    const decks = new Set();
+    for (let seed = 0; seed < 200; seed++) {
+      const deck = startGame(level, seeded(seed)).deck.map((w) => w.id);
+      deck.forEach((id) => seen.add(id));
+      decks.add([...deck].sort().join());
+    }
+    expect(seen.size).toBe(size);
+    expect(decks.size).toBeGreaterThan(1);
+  });
+}
 for (const value of [-1, 1, NaN, Infinity]) test(`invalid randomness ${value} throws`, () => expect(() => startGame('two', () => value)).toThrow(RangeError));
 for (const value of [0, 1 - Number.EPSILON]) test(`random boundary ${value} generates valid choices`, () => expect(startGame('three', () => value).choices).toHaveLength(5));
 test('unknown levels and recordings are rejected', () => {

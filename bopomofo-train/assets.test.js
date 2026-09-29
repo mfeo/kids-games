@@ -7,9 +7,9 @@ const file = (path) => readFileSync(new URL(path, import.meta.url));
 test('every curriculum item maps to its unchanged official recording', () => {
   const entries = WORDS;
   const manifest = JSON.parse(file('./audio/manifest.json'));
-  expect(entries).toHaveLength(14);
-  expect(manifest).toHaveLength(14);
-  expect(new Set(manifest.map((item) => item.id)).size).toBe(14);
+  expect(entries).toHaveLength(36);
+  expect(manifest).toHaveLength(36);
+  expect(new Set(manifest.map((item) => item.id)).size).toBe(36);
   for (const word of entries) {
     const item = manifest.find((item) => item.id === word.id);
     expect(item).toBeDefined();

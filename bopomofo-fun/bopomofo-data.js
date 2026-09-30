@@ -19,5 +19,5 @@ export const BOPOMOFO = [
   { symbol: 'ㄖ', example: '日', exampleZhuyin: 'ㄖˋ', emoji: '☀️' },
   { symbol: 'ㄗ', example: '字', exampleZhuyin: 'ㄗˋ', emoji: '📝' },
   { symbol: 'ㄘ', example: '草', exampleZhuyin: 'ㄘㄠˇ', emoji: '🌿' },
-  { symbol: 'ㄙ', example: '蛇', exampleZhuyin: 'ㄕㄜˊ', emoji: '🐍' },
+  { symbol: 'ㄙ', example: '傘', exampleZhuyin: 'ㄙㄢˇ', emoji: '☂️' },
 ];

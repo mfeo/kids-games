@@ -53,7 +53,9 @@ See [audio/README.md](audio/README.md) for source attribution, licensing and che
 
 From `bopomofo-train`, run `bun install`, then `bun run test:browser`.
 If Chromium is missing, install it once with `bunx playwright install chromium`.
-This checks both new games, including click and drag placement, a full trip,
-all tone families, answer concealment, retry and cancellation. Requests are
+This checks the train, Tone Magic House and Ear Detective
+(`bopomofo-minimal-pairs`), including click and drag placement, a full trip,
+all tone families and minimal pairs, answer concealment, retry and
+cancellation. Requests are
 fulfilled from local files; media completion and timeouts are simulated explicitly
 without a network server or wall-clock timing. Real playback is checked separately.

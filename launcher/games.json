@@ -69,6 +69,19 @@
       "enabled": true
     },
     {
+      "id": "bopomofo-minimal-pairs",
+      "name": "耳朵小偵探",
+      "nameEn": "Ear Detective",
+      "description": "分辨只差一個音的字，例如山和三、心和星",
+      "path": "bopomofo-minimal-pairs",
+      "type": "static",
+      "entry": "index.html",
+      "category": "education",
+      "ageGroup": "4-6",
+      "thumbnail": "bopomofo-minimal-pairs.svg",
+      "enabled": true
+    },
+    {
       "id": "balloon-popper",
       "name": "氣球波波",
       "nameEn": "Balloon Popper",

@@ -143,6 +143,57 @@ try {
  await page.evaluate(()=>{window.denyAudio=false;}); await page.click('#replay'); await toneReady();
  await page.click('#back-explore'); await page.click('#home');
  assert.equal(await page.evaluate(()=>window.testAudio.paused),true);
- assert.deepEqual(errors,[]);
  console.log('通過：魔法屋三十二個錄音對應、音節切換、答案隱藏、八題流程、重新開始、播放重試與手機版面。');
+
+ await page.setViewportSize({width:820,height:1180}); await page.goto(url('bopomofo-minimal-pairs'));
+ await page.click('#start'); await finishAudio();
+ const heard = () => page.evaluate(async () => {
+   const { WORDS } = await import('./data.js');
+   return WORDS.find(w => window.testAudio.src.endsWith(`/audio/${w.id}.mp3`));
+ });
+ const contrasts = await page.evaluate(async () => (await import('./data.js')).CONTRASTS.map(c => ({ id:c.id, pairs:c.pairs.map(p => p.map(w => w.id)) })));
+ assert.deepEqual(await page.locator('#contrast option').evaluateAll(options => options.map(option => option.value)), contrasts.map(c => c.id));
+ for (const contrast of contrasts) {
+   await page.selectOption('#contrast',contrast.id); await finishAudio();
+   for (const pair of contrast.pairs) {
+     for (const [side,id] of pair.entries()) {
+       await page.locator('.pair-card').nth(side).click(); await finishAudio();
+       assert.equal((await heard()).id,id);
+       assert.equal(await page.locator('.pair-card[aria-pressed="true"]').count(),1);
+     }
+     await page.click('#next-pair'); await finishAudio();
+   }
+ }
+ await page.selectOption('#contrast','sh-s'); await finishAudio();
+ await page.click('#challenge');
+ const pairReady=async()=>{ await finishAudio(); assert.equal(await page.locator('.choice:not(:disabled)').count(),2); };
+ assert.equal(await page.locator('.choice:not(:disabled)').count(),0,'choices wait for playback');
+ await pairReady();
+ assert.equal(await page.locator('#word').textContent(),'？');
+ assert.equal(await page.locator('.pair-card:visible').count(),0,'pictures stay hidden during the challenge');
+ const firstWord=await heard();
+ await page.locator('.choice').filter({hasNotText:firstWord.symbol}).click();
+ assert.match(await page.locator('#feedback').textContent(),/再試一次/);
+ assert.equal(await page.locator('#word').textContent(),'？');
+ await page.click('#replay'); await pairReady();
+ assert.equal((await heard()).id,firstWord.id);
+ for (let i=0;i<8;i++) {
+   await pairReady(); const word=await heard();
+   await page.click(`.choice[data-symbol="${word.symbol}"]`);
+   assert.equal(await page.locator('.found').count(),i+1);
+   assert.equal(await page.locator('#word').textContent(),word.word);
+   await page.click('#next');
+ }
+ assert.equal(await page.locator('#complete').isVisible(),true);
+ await page.click('#restart'); await pairReady(); assert.equal(await page.locator('.found').count(),0);
+ await page.setViewportSize({width:375,height:812});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.evaluate(()=>{window.denyAudio=true;}); await page.click('#replay');
+ await page.waitForFunction(()=>document.querySelector('#feedback').textContent.includes('沒播出來'));
+ assert.equal(await page.locator('.choice:not(:disabled)').count(),0);
+ await page.evaluate(()=>{window.denyAudio=false;}); await page.click('#replay'); await pairReady();
+ await page.click('#back-explore'); await page.click('#home');
+ assert.equal(await page.evaluate(()=>window.testAudio.paused),true);
+ assert.deepEqual(errors,[]);
+ console.log('通過：耳朵小偵探二十四個錄音對應、對比組切換、答案隱藏、八題流程、重新開始、播放重試與手機版面。');
 } finally { await browser.close(); }

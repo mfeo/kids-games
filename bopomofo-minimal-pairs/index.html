@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f4f8"><title>耳朵小偵探</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a class="brand" href="./">🔎 耳朵小偵探</a><span class="header-note">只差一個音，聽得出來嗎？</span></header>
+  <main>
+    <section id="welcome" class="panel welcome">
+      <p class="eyebrow">聲音偵查隊 · 小小偵探</p><div class="welcome-art" aria-hidden="true">👂 🔎 👂</div>
+      <h1>兩個字，只差一個音！</h1><p class="intro">山和三、心和星，<br>聽起來很像，你分得出來嗎？</p>
+      <p class="preview" aria-hidden="true">山 <b>ㄕ</b>ㄢ <span>↔</span> 三 <b>ㄙ</b>ㄢ</p>
+      <button id="start" class="primary">🔎 開始偵查</button><p class="quiet">先比一比，再挑戰 8 題 · 不限時、不扣分</p>
+    </section>
+    <section id="game" class="panel game" hidden aria-label="聲音偵查室">
+      <div class="game-top"><button id="home" class="text-button">⌂ 回到門口</button><span id="badge" class="badge"></span></div>
+      <div id="explore-tools"><label class="contrast-label" for="contrast">今天要分辨哪兩個音？</label><select id="contrast"></select></div>
+      <div id="progress" class="progress" hidden></div>
+      <h1 id="instruction"></h1>
+      <div id="pair" class="pair" role="group" aria-label="比一比"></div>
+      <div id="clue" class="clue"><span id="picture" aria-hidden="true"></span><div><div id="word" class="clue-word"></div><div id="spelling" class="spelling"></div><p id="meaning"></p></div></div>
+      <button id="replay" class="listen">🔊 再聽一次</button>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div id="choices" class="choices" role="group" aria-label="選出聽到的注音"></div>
+      <button id="next-pair" class="text-button">換一組比比看 →</button>
+      <button id="challenge" class="primary">🎧 我會了，聽音挑戰！</button>
+      <button id="next" class="primary" hidden>下一題 →</button>
+      <button id="back-explore" class="text-button" hidden>先回去比一比</button>
+    </section>
+    <section id="complete" class="panel complete" hidden>
+      <div class="celebration" aria-hidden="true">🎉 🕵️ 🎉</div><p class="eyebrow">金耳朵偵探</p><h1 id="complete-title" tabindex="-1">破案了！</h1>
+      <p id="result" class="intro"></p><div class="reward" aria-hidden="true">⭐ ⭐ ⭐ ⭐<br>⭐ ⭐ ⭐ ⭐</div>
+      <button id="restart" class="primary">↻ 再挑戰一次</button><button id="choose-contrast" class="text-button">回去比一比</button>
+    </section>
+  </main>
+  <footer><details><summary>給大人的小提醒與錄音來源</summary>
+    <p>先確認音量。每組的兩個字聲調相同，只差一個注音符號，孩子只能靠那一個音分辨。挑戰時畫面不顯示字和圖片，答對後才揭曉。錄音是單獨字的標準讀音。</p>
+    <p>錄音來源：數位發展部，<a href="https://www.cns11643.gov.tw/">CNS11643 中文標準交換碼全字庫網站（政府中文字音資料庫）</a>。依<a href="https://data.gov.tw/license">政府資料開放授權條款第1版</a>使用。</p>
+  </details></footer>
+  <script type="module" src="game.js"></script>
+</body></html>

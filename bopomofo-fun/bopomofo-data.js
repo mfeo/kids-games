@@ -3,7 +3,7 @@ export const BOPOMOFO = [
   { symbol: 'ㄆ', example: '婆', exampleZhuyin: 'ㄆㄛˊ', emoji: '👵' },
   { symbol: 'ㄇ', example: '貓', exampleZhuyin: 'ㄇㄠ', emoji: '🐱' },
   { symbol: 'ㄈ', example: '飛', exampleZhuyin: 'ㄈㄟ', emoji: '✈️' },
-  { symbol: 'ㄉ', example: '刀', exampleZhuyin: 'ㄉㄠ', emoji: '🔪' },
+  { symbol: 'ㄉ', example: '刀', exampleZhuyin: 'ㄉㄠ', emoji: '🍴' },
   { symbol: 'ㄊ', example: '兔', exampleZhuyin: 'ㄊㄨˋ', emoji: '🐰' },
   { symbol: 'ㄋ', example: '鳥', exampleZhuyin: 'ㄋㄧㄠˇ', emoji: '🐦' },
   { symbol: 'ㄌ', example: '龍', exampleZhuyin: 'ㄌㄨㄥˊ', emoji: '🐉' },

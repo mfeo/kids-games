@@ -90,6 +90,15 @@ describe('example words', () => {
     }
   });
 
+  test('no example is illustrated with a weapon', () => {
+    const weapons = ['🔪', '🗡️', '⚔️', '🔫', '💣', '🪓'];
+    for (const cell of ALL_CELLS) {
+      for (const word of cell.words) {
+        expect(weapons, `${cell.symbol} ${word.word}`).not.toContain(word.emoji);
+      }
+    }
+  });
+
   test('the flattened default example mirrors the first entry', () => {
     for (const cell of ALL_CELLS) {
       expect(cell.word).toBe(cell.words[0].word);

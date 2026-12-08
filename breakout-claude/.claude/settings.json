@@ -1,8 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(cat /home/dtw/projects/games/breakout-claude/package.json)",
-      "Bash(cat /home/dtw/projects/games/breakout-claude/build.sc)",
+      "Bash(cat /home/dtw/projects/kids-games/breakout-claude/package.json)",
+      "Bash(cat /home/dtw/projects/kids-games/breakout-claude/build.sc)",
       "Bash(cat package.json)",
       "Bash(git add:*)",
       "Bash(git commit:*)"

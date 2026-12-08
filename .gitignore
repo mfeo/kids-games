@@ -31,3 +31,6 @@ npm-debug.log*
 # Temporary
 *.tmp
 *.temp
+
+# Playwright MCP screenshots
+.playwright-mcp/

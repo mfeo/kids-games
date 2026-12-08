@@ -127,3 +127,14 @@ bun test
 - [遊戲設計指南](docs/game-design-guide.md) - 兒童遊戲設計原則與點子
 - [Launcher 架構](launcher/DESIGN.md) - 統一啟動器技術規格
 - [區域網路開放指南](docs/wsl-lan-access.md) - 讓平板／手機連到本機遊戲伺服器（WSL2 + Windows 防火牆設定）
+
+## License
+
+Source code and original assets in this repository are released under the [MIT License](LICENSE).
+
+Third-party recordings are not covered by the MIT License. They keep their original licenses, and each directory's `audio/README.md` records the source, license, and attribution:
+
+| Directory | Source | License |
+|-----------|--------|---------|
+| `bopomofo-wall/audio/`, `sound-hide-and-seek/audio/` | Ministry of Education, Taiwan, Mandarin Phonetic Symbols Handbook — Open Components (2017) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `bopomofo-train/audio/`, `bopomofo-minimal-pairs/audio/`, `tone-magic-house/audio/` | Ministry of Digital Affairs, Taiwan, CNS11643 government character database | [Open Government Data License v1.0](https://data.gov.tw/license) |

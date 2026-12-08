@@ -17,7 +17,7 @@ open http://localhost:4000
 ## 專案結構
 
 ```
-games/
+kids-games/
 ├── launcher/           # 統一遊戲啟動器
 ├── docs/               # 設計文件
 │   └── game-design-guide.md

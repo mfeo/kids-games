@@ -73,7 +73,7 @@ http://localhost:4000/api/games             → 遊戲清單 API
 ## 目錄結構
 
 ```
-games/
+kids-games/
 ├── launcher/
 │   ├── index.html          # 首頁 UI
 │   ├── style.css           # 樣式
